@@ -3,11 +3,9 @@
 Este proyecto permite:
 
 1. **Scrapear datos de un perfil de Instagram**
-2. **Guardar la sesión automáticamente (sin login repetido)**
+2. **Guardar la sesión automáticamente (sin repetir login)**
 3. **Analizar la personalidad del usuario usando el modelo Big Five**
 4. **Utilizar inteligencia artificial (Gemini) para interpretar el comportamiento digital**
-
----
 
 # 🧠 Arquitectura del Proyecto
 
@@ -26,16 +24,14 @@ project/
 │
 ├── data/
 │   ├── instagram_state.json      (IGNORADO)
+|   |-- example_instagram_state.json  (plantilla)
 │   ├── dilanesalvaje.json        (output scraping)
 │   └── personality.json          (output análisis)
 │
 ├── .env                          (IGNORADO)
 ├── example.env                   (plantilla)
-├── example_instagram_state.json  (plantilla)
 └── .gitignore
 ```
-
----
 
 # 🔄 Flujo del Sistema
 
@@ -48,10 +44,8 @@ CookiesManager → verifica sesión
    ↓
 InstagramScraper → extrae datos
    ↓
-data/usuario.json
+data/instagram_state.json
 ```
-
----
 
 ## 2. Análisis
 
@@ -306,25 +300,6 @@ python analyzer/main_analyzer.py
 data/personality.json
 ```
 
----
-
-# ⚠️ CONSIDERACIONES IMPORTANTES
-
-* La sesión puede expirar → deberás loguearte nuevamente
-* Instagram puede cambiar sus endpoints internos
-* El análisis de personalidad es una **estimación**, no un diagnóstico real
-
----
-
-# 🔒 SEGURIDAD
-
-El proyecto usa `.gitignore` para evitar subir:
-
-* `.env` (API keys)
-* `instagram_state.json` (sesión)
-
----
-
 # 🚀 POSIBLES MEJORAS
 
 * Análisis de múltiples perfiles
@@ -355,3 +330,6 @@ Usando:
 > “El scraper captura cómo actúa el usuario; la IA interpreta qué significa ese comportamiento.”
 
 ---
+
+# 📌 Referencia
+ > Para este trabajo me guie del proyecto del usuario ldalomoto, muchas gracias :))
